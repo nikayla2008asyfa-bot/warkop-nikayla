@@ -1,0 +1,11 @@
+[
+  { "id": 1, "nama": "Kopi Hitam", "kategori": "Kopi", "harga": 8000 },
+  { "id": 2, "nama": "Kopi Susu Gula Aren", "kategori": "Kopi", "harga": 15000 },
+  { "id": 3, "nama": "Americano", "kategori": "Kopi", "harga": 12000 },
+  { "id": 4, "nama": "Cappuccino", "kategori": "Kopi", "harga": 18000 },
+  { "id": 5, "nama": "Teh Manis", "kategori": "Non-Kopi", "harga": 5000 },
+  { "id": 6, "nama": "Coklat Panas", "kategori": "Non-Kopi", "harga": 12000 },
+  { "id": 7, "nama": "Roti Bakar Coklat", "kategori": "Makanan", "harga": 12000 },
+  { "id": 8, "nama": "Pisang Goreng", "kategori": "Makanan", "harga": 10000 },
+  { "id": 9, "nama": "Mie Instan Telur", "kategori": "Makanan", "harga": 13000 }
+]

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Warkop Nikayla</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin:0; background:#f6efe6; color:#2b1b12; }
+  header { background:#4b2e1e; color:#fff; padding:16px; }
+  main { padding:16px; max-width:1000px; margin:0 auto; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { border:1px solid #ddd; padding:8px; text-align:left; vertical-align:top; font-size:.95rem; }
+  th { background:#eee; }
+</style>
+</head>
+<body>
+<header><h1 style="margin:0">Daftar Pesanan Masuk</h1><div>Warkop Nikayla | Nikayla Putrinur Asyifa</div></header>
+<main>
+  <p id="info">Memuat...</p>
+  <table>
+    <thead><tr><th>Tanggal</th><th>Nama Pembeli</th><th>Meja</th><th>Pesanan</th><th>Total</th></tr></thead>
+    <tbody id="isi"></tbody>
+  </table>
+</main>
+<script>
+const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+async function muat() {
+  const r = await fetch('/api/orders'); const d = await r.json();
+  document.getElementById('info').textContent = d.length + ' pesanan (diperbarui otomatis tiap 10 detik)';
+  document.getElementById('isi').innerHTML = d.map(o => `<tr>
+    <td>${new Date(o.waktu).toLocaleString('id-ID')}</td><td>${o.nama}</td><td>${o.meja}</td>
+    <td>${o.items.map(i => `${i.nama} x${i.qty} (${rp(i.jumlah)})`).join('<br>')}</td><td><b>${rp(o.total)}</b></td></tr>`).join('');
+}
+muat(); setInterval(muat, 10000);
+</script>
+</body>
+</html>

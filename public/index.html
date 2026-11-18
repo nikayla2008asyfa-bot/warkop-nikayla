@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warkop Nikayla</title>
+<style>
+  :root { --coklat:#4b2e1e; --krem:#f6efe6; --aksen:#c8793a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background: var(--krem); color:#2b1b12; }
+  header { background: var(--coklat); color:#fff; padding:20px 16px; text-align:center; }
+  header h1 { margin:0 0 4px; font-size:1.7rem; }
+  header p { margin:0; opacity:.85; font-size:.95rem; }
+  main { max-width: 900px; margin: 0 auto; padding: 16px; display:grid; gap:16px; }
+  h2 { margin:8px 0; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(210px,1fr)); gap:12px; }
+  .card { background:#fff; border-radius:12px; padding:14px; box-shadow:0 1px 4px #0002; display:flex; flex-direction:column; gap:6px; }
+  .kat { font-size:.75rem; color:var(--aksen); font-weight:700; text-transform:uppercase; }
+  .harga { font-weight:700; }
+  button { background:var(--aksen); color:#fff; border:0; border-radius:8px; padding:9px 12px; font-size:1rem; cursor:pointer; }
+  button.abu { background:#999; }
+  .keranjang { background:#fff; border-radius:12px; padding:14px; box-shadow:0 1px 4px #0002; }
+  .baris { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid #eee; }
+  input { width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; font-size:1rem; margin:4px 0 8px; }
+  .total { font-weight:800; font-size:1.15rem; margin:10px 0; }
+  .ok { background:#e6f6e6; border:1px solid #9c9; padding:12px; border-radius:8px; }
+  footer { text-align:center; padding:20px; font-size:.85rem; color:#6b5646; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Selamat Datang di Warkop Nikayla</h1>
+  <p>Pesan kopi dan makanan langsung dari HP kamu</p>
+</header>
+<main>
+  <section>
+    <h2>Menu</h2>
+    <div id="menu" class="grid">Memuat menu...</div>
+  </section>
+  <section class="keranjang">
+    <h2>Pesanan Kamu</h2>
+    <div id="keranjang">Belum ada pesanan.</div>
+    <div class="total">Total: <span id="total">Rp 0</span></div>
+    <label>Nama pembeli</label>
+    <input id="nama" placeholder="Nama kamu">
+    <label>Nomor meja</label>
+    <input id="meja" placeholder="Contoh: 5">
+    <button id="pesan">Pesan Sekarang</button>
+    <div id="hasil"></div>
+  </section>
+</main>
+<footer>Warkop Nikayla | Dibuat oleh Nikayla Putrinur Asyifa, XII SIJA B, SMK Negeri 1 Cimahi</footer>
+<script>
+const rp = n => 'Rp ' + n.toLocaleString('id-ID');
+let menu = [], cart = {};
+function render() {
+  document.getElementById('menu').innerHTML = menu.map(m =>
+    `<div class="card"><span class="kat">${m.kategori}</span><b>${m.nama}</b>
+     <span class="harga">${rp(m.harga)}</span>
+     <button onclick="tambah(${m.id})">+ Tambah</button></div>`).join('');
+  const ids = Object.keys(cart);
+  let total = 0;
+  document.getElementById('keranjang').innerHTML = ids.length ? ids.map(id => {
+    const m = menu.find(x => x.id == id), q = cart[id]; total += m.harga * q;
+    return `<div class="baris"><span>${m.nama} x${q}</span>
+      <span>${rp(m.harga*q)} <button class="abu" onclick="kurang(${id})">-</button></span></div>`;
+  }).join('') : 'Belum ada pesanan.';
+  document.getElementById('total').textContent = rp(total);
+}
+function tambah(id){ cart[id] = (cart[id]||0)+1; render(); }
+function kurang(id){ if(--cart[id] <= 0) delete cart[id]; render(); }
+document.getElementById('pesan').onclick = async () => {
+  const hasil = document.getElementById('hasil');
+  const items = Object.keys(cart).map(id => ({ id: Number(id), qty: cart[id] }));
+  const r = await fetch('/api/orders', { method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ nama: document.getElementById('nama').value, meja: document.getElementById('meja').value, items }) });
+  const d = await r.json();
+  if (d.ok) { hasil.innerHTML = `<div class="ok">Pesanan diterima, ${d.order.nama}! Total ${rp(d.order.total)}. Terima kasih.</div>`; cart = {}; render(); }
+  else hasil.innerHTML = `<div class="ok" style="background:#fdeaea;border-color:#d99">${d.error}</div>`;
+};
+fetch('/api/menu').then(r => r.json()).then(m => { menu = m; render(); });
+</script>
+</body>
+</html>
