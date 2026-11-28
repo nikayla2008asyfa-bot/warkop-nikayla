@@ -31,8 +31,8 @@ app.get('/api/menu', (req, res) => res.json(getMenu()));
 
 app.post('/api/orders', (req, res) => {
   const { nama, meja, items } = req.body || {};
-  if (!nama || typeof nama !== 'string' || !Array.isArray(items) || items.length === 0) {
-    return res.status(400).json({ error: 'Nama dan pesanan wajib diisi' });
+  if (!nama || typeof nama !== 'string' || !meja || !Array.isArray(items) || items.length === 0) {
+    return res.status(400).json({ error: 'Nama, nomor meja, dan pesanan wajib diisi' });
   }
   const menu = getMenu();
   const detail = [];
@@ -49,7 +49,7 @@ app.post('/api/orders', (req, res) => {
     id: Date.now(),
     waktu: new Date().toISOString(),
     nama: nama.trim().slice(0, 50),
-    meja: String(meja || '-').trim().slice(0, 10),
+    meja: String(meja).trim().slice(0, 10),
     items: detail,
     total,
   };
@@ -62,4 +62,4 @@ app.post('/api/orders', (req, res) => {
 app.get('/api/orders', auth, (req, res) => res.json(getOrders().reverse()));
 app.get('/admin', auth, (req, res) => res.sendFile(path.join(__dirname, 'admin.html')));
 
-app.listen(PORT, '0.0.0.0', () => console.log('Warkop Nikayla jalan di port ' + PORT));
+app.listen(PORT, '0.0.0.0', () => console.log('Warkop RJ jalan di port ' + PORT));

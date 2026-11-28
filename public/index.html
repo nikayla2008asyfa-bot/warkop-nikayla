@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Warkop Nikayla</title>
+<title>Warkop RJ</title>
 <style>
   :root { --coklat:#4b2e1e; --krem:#f6efe6; --aksen:#c8793a; }
   * { box-sizing: border-box; }
@@ -21,7 +21,7 @@
   button.abu { background:#999; }
   .keranjang { background:#fff; border-radius:12px; padding:14px; box-shadow:0 1px 4px #0002; }
   .baris { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid #eee; }
-  input { width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; font-size:1rem; margin:4px 0 8px; }
+  input, select { width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; font-size:1rem; margin:4px 0 8px; }
   .total { font-weight:800; font-size:1.15rem; margin:10px 0; }
   .ok { background:#e6f6e6; border:1px solid #9c9; padding:12px; border-radius:8px; }
   footer { text-align:center; padding:20px; font-size:.85rem; color:#6b5646; }
@@ -29,8 +29,8 @@
 </head>
 <body>
 <header>
-  <h1>Selamat Datang di Warkop Nikayla</h1>
-  <p>Pesan kopi dan makanan langsung dari HP kamu</p>
+  <h1>Selamat Datang di Warkop RJ</h1>
+  <p>Pesan mie dan kopi langsung dari meja kamu</p>
 </header>
 <main>
   <section>
@@ -44,12 +44,12 @@
     <label>Nama pembeli</label>
     <input id="nama" placeholder="Nama kamu">
     <label>Nomor meja</label>
-    <input id="meja" placeholder="Contoh: 5">
+    <select id="meja"><option value="">Pilih meja</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select>
     <button id="pesan">Pesan Sekarang</button>
     <div id="hasil"></div>
   </section>
 </main>
-<footer>Warkop Nikayla | Dibuat oleh Nikayla Putrinur Asyifa, XII SIJA B, SMK Negeri 1 Cimahi</footer>
+<footer>Warkop RJ | Sistem pemesanan dibuat oleh Nikayla Putrinur Asyifa, XII SIJA B, SMK Negeri 1 Cimahi</footer>
 <script>
 const rp = n => 'Rp ' + n.toLocaleString('id-ID');
 let menu = [], cart = {};
