@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "nama": "Mie Instan Rebus",
+    "kategori": "Mie",
+    "harga": 5000
+  },
+  {
+    "id": 2,
+    "nama": "Mie Instan Goreng",
+    "kategori": "Mie",
+    "harga": 6000
+  },
+  {
+    "id": 3,
+    "nama": "Mie Rebus Telur",
+    "kategori": "Mie",
+    "harga": 8000
+  },
+  {
+    "id": 4,
+    "nama": "Mie Goreng Telur",
+    "kategori": "Mie",
+    "harga": 9000
+  },
+  {
+    "id": 5,
+    "nama": "Mie Kuah Pedas",
+    "kategori": "Mie",
+    "harga": 8000
+  },
+  {
+    "id": 6,
+    "nama": "Kopi Hitam Sachet",
+    "kategori": "Kopi Sachet",
+    "harga": 3000
+  },
+  {
+    "id": 7,
+    "nama": "Kopi Susu Sachet",
+    "kategori": "Kopi Sachet",
+    "harga": 4000
+  },
+  {
+    "id": 8,
+    "nama": "Kopi Mocca Sachet",
+    "kategori": "Kopi Sachet",
+    "harga": 4000
+  },
+  {
+    "id": 9,
+    "nama": "Blend RJ Original",
+    "kategori": "Kopi Blend RJ",
+    "harga": 8000
+  },
+  {
+    "id": 10,
+    "nama": "Blend RJ Susu",
+    "kategori": "Kopi Blend RJ",
+    "harga": 10000
+  },
+  {
+    "id": 11,
+    "nama": "Es Blend RJ",
+    "kategori": "Kopi Blend RJ",
+    "harga": 11000
+  },
+  {
+    "id": 12,
+    "nama": "Teh Manis Panas",
+    "kategori": "Minuman",
+    "harga": 3000
+  },
+  {
+    "id": 13,
+    "nama": "Es Teh Manis",
+    "kategori": "Minuman",
+    "harga": 4000
+  },
+  {
+    "id": 14,
+    "nama": "Gorengan (3 pcs)",
+    "kategori": "Cemilan",
+    "harga": 5000
+  },
+  {
+    "id": 15,
+    "nama": "Roti Bakar",
+    "kategori": "Cemilan",
+    "harga": 7000
+  }
+]
